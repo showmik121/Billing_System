@@ -1,14 +1,48 @@
-
 {% extends 'base.html' %}
+
 {% block content %}
-    {% for invoice in all_invoices %}
-        <p>Invoice Number: {{ invoice.invoice_number }} - {{ invoice.customer_name }}  - {{ invoice.amount }}</p>
-    {% endfor %}
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h2>Invoice List</h2>
+        <span class="badge badge-paid" style="font-size: 0.9rem;">Total Invoices: {{ all_invoices|length }}</span>
+    </div>
 
-    {% if invoice.amount > 1000 %}
-        <p>This is a large invoice.</p>
-    {% else %}
-        <p>This is a regular invoice.</p>
-    {% endif %}
-
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Invoice No.</th>
+                <th>Customer Name</th>
+                <th>Amount</th>
+                <th>Status / Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for invoice in all_invoices %}
+                <tr>
+                    <td style="font-weight: 600; color: var(--primary-color);">
+                        {{ invoice.invoice_number }}
+                    </td>
+                    <td>{{ invoice.customer_name }}</td>
+                    <td style="font-weight: 600;">
+                        ${{ invoice.amount }}
+                    </td>
+                    <td>
+                        <!-- Dynamic badge based on invoice amount -->
+                        {% if invoice.amount > 1000 %}
+                            <span class="badge badge-pending">Large Invoice</span>
+                        {% else %}
+                            <span class="badge badge-paid">Regular Invoice</span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                        No invoices found.
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
 {% endblock %}
