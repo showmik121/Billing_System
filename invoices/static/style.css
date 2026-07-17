@@ -1,0 +1,234 @@
+/* ==========================================
+   ১. প্রফেশনাল কালার ভেরিয়েবল এবং রুট সেটআপ
+   ========================================== */
+:root {
+    --primary-color: #4f46e5;       /* গহীন ইন্ডিগো ব্লু (প্রধান থিম কালার) */
+    --primary-hover: #4338ca;       /* ইন্ডিগো ডার্ক (বাটন হোভার) */
+    --secondary-color: #0d9488;     /* ভাইব্রেন্ট টিল (অ্যাকসেন্ট ও সাকসেস কালার) */
+    --secondary-hover: #0f766e;     /* ডার্ক টিল */
+    --bg-light: #f8fafc;            /* সফট গ্রে-ব্লু ব্যাকগ্রাউন্ড */
+    --card-bg: #ffffff;             /* পিওর হোয়াইট কার্ড */
+    --text-main: #1e293b;           /* ডার্ক স্লেট টেক্সট (চোখের জন্য আরামদায়ক) */
+    --text-muted: #64748b;          /* মিউটেড গ্রে টেক্সট */
+    --border-color: #e2e8f0;        /* লাইট বর্ডার কালার */
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.02);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --radius: 12px;                 /* মডার্ন রাউন্ডেড কর্নার */
+}
+
+/* ==========================================
+   ২. গলোবাল রিসেট ও টাইপোগ্রাফি
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    min-vh: 100vh;
+}
+
+h1, h2, h3 {
+    color: var(--text-main);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+}
+
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* ==========================================
+   ৩. লেআউট এবং গ্রিড কন্টেইনার
+   ========================================== */
+.container {
+    width: 92%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+/* ==========================================
+   ৪. গ্লসি ও কালারফুল নেভিগেশন বার
+   ========================================== */
+.navbar {
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%); /* রয়্যাল ডার্ক গ্লেজ */
+    color: #ffffff;
+    padding: 18px 0;
+    box-shadow: var(--shadow-md);
+}
+
+.navbar .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.navbar-brand span {
+    color: #38bdf8; /* স্কাই ব্লু হাইলাইট */
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: #c7d2fe;
+    font-weight: 500;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+/* ==========================================
+   ৫. প্রিমিয়াম কার্ড স্টাইল
+   ========================================== */
+.card {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border-color);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================
+   ৬. আকর্ষণীয় মডার্ন বাটন
+   ========================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 22px;
+    font-weight: 600;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.2);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(13, 148, 136, 0.2);
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-hover);
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   ৭. ঝকঝকে ডেটা টেবিল
+   ========================================== */
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 20px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.data-table th {
+    background-color: #f1f5f9;
+    color: var(--text-main);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    padding: 16px 20px;
+}
+
+.data-table td {
+    padding: 16px 20px;
+    background-color: var(--card-bg);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-muted);
+}
+
+.data-table tr:last-child td {
+    border-bottom: none;
+}
+
+.data-table tr:hover td {
+    background-color: #f8fafc;
+    color: var(--text-main);
+}
+
+/* ==========================================
+   ৮. গ্লোয়িং স্ট্যাটাস ব্যাজ (Status Badges)
+   ========================================== */
+.badge {
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.badge-paid {
+    background-color: #ccfbf1;
+    color: #115e59;
+    border: 1px solid #99f6e4;
+}
+
+.badge-pending {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
+/* ==========================================
+   ৯. ফুটপ্রিন্ট বা ফুটার
+   ========================================== */
+.footer {
+    background-color: #0f172a; /* নচ ডার্ক ব্ল্যাক */
+    color: #94a3b8;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+    font-size: 0.85rem;
+    border-top: 1px solid #1e293b;
+}

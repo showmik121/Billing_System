@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing System</title>
+    
+    <!-- ভুল পাথটি বদলে শুধু ফাইলের নাম দিন -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body> 
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/home/" class="navbar-brand">Billing <span>System</span></a>
+            <ul class="nav-links">
+                <li><a href="/home/">Home</a></li>
+                <li><a href="/cust_name/">Invoice</a></li>
+                <li><a href="/detail/">Customer</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Billing System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

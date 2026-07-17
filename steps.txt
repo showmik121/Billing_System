@@ -1,0 +1,37 @@
+step-1
+create a box
+python -m venv venv
+(-m venv venv --without-pip)
+
+step 2
+inside a box
+.\venv\Scripts\activate
+
+step3
+install django
+
+step 4
+varification
+
+step 5
+--------------------
+startproject
+django-admin startproject mysite .
+---------------------------
+python manage.py startapp name
+------------------------------
+urls and views
+
+url routhing -> views -> class -> fullcycle
+-----------------------
+DTL
+  render-1.request
+         2.template name
+         3.directory 
+------------------------
+refreash server-
+Stop-Process -Name python -Force
+netstat -ano | findstr :8000
+python manage.py runserver
+----------------------------
+.\run.bat

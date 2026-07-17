@@ -1,0 +1,14 @@
+
+{% extends 'base.html' %}
+{% block content %}
+    {% for invoice in all_invoices %}
+        <p>Invoice Number: {{ invoice.invoice_number }} - {{ invoice.customer_name }}  - {{ invoice.amount }}</p>
+    {% endfor %}
+
+    {% if invoice.amount > 1000 %}
+        <p>This is a large invoice.</p>
+    {% else %}
+        <p>This is a regular invoice.</p>
+    {% endif %}
+
+{% endblock %}
