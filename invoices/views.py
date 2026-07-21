@@ -3,12 +3,11 @@
 from django.http import HttpResponse
 
 from .models import Invoice
-
-
+from .forms import InvoiceForm
 
 def HomePageView(request):
 
-    return HttpResponse("Welcome to the Home Page!")
+    return render(request, 'home.html')
 
 
 
@@ -155,4 +154,28 @@ def update_invoice(request):
     return render(request, 'invoices_details.html', data)
 
 
-#featch
+#forms view
+def create_invoice_with_form(request):
+
+    if request.method == 'POST':
+
+        form = InvoiceForm(request.POST)
+
+        if form.is_valid():
+
+            form.save()
+
+            return redirect('detail')  # Redirect to the invoice list view after saving
+
+    else:
+
+        form = InvoiceForm()
+
+   
+
+    data = {
+
+        'form': form
+
+    }
+    return render(request, 'create_invoice.html', data)

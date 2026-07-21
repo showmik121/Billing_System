@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 20px auto;">
+    
+    <!-- Header Section -->
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+        <h2 style="font-size: 1.5rem; font-weight: 600; color: #1e293b; margin: 0;">Create New Invoice</h2>
+        <a href="{% url 'detail' %}" style="text-decoration: none; color: #64748b; font-size: 0.9rem;">
+            ← Back to List
+        </a>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card" style="padding: 28px;">
+        <form method="post" action="{% url 'create_invoice' %}" style="display: flex; flex-direction: column; gap: 18px;">
+            
+            {% csrf_token %}
+
+            <!-- Form Global Errors (if any) -->
+            {% if form.non_field_errors %}
+                <div style="background: #ffe4e6; color: #e11d48; padding: 12px; border-radius: 6px; font-size: 0.9rem;">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- Form Fields Loop -->
+            {% for field in form %}
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                    <label for="{{ field.id_for_label }}" style="font-size: 0.9rem; font-weight: 600; color: #334155;">
+                        {{ field.label }}
+                    </label>
+                    
+                    {{ field }}
+
+                    <!-- Field Specific Validation Errors -->
+                    {% if field.errors %}
+                        <span style="color: #e11d48; font-size: 0.8rem; margin-top: 2px;">
+                            {{ field.errors.0 }}
+                        </span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <!-- Submit Button -->
+            <div style="margin-top: 10px;">
+                <button type="submit" 
+                        style="width: 100%; padding: 12px; background: #16a34a; color: white; border: none; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer;">
+                    Save Invoice
+                </button>
+            </div>
+            
+        </form>
+    </div>
+</div>
+
+<style>
+    /* Form fields dynamic styling */
+    input[type="text"], input[type="number"], select, textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        outline: none;
+        box-sizing: border-box;
+    }
+    
+    input[type="text"]:focus, input[type="number"]:focus, select:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+</style>
+{% endblock %}
