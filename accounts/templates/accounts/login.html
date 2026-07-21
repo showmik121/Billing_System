@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="max-width: 420px; margin: 40px auto;">
+    
+    <!-- Header Section -->
+    <div style="text-align: center; margin-bottom: 24px;">
+        <h2 style="font-size: 1.75rem; font-weight: 700; color: #0f172a; margin: 0 0 8px 0;">Welcome Back</h2>
+        <p style="color: #64748b; font-size: 0.95rem; margin: 0;">Please enter your credentials to sign in.</p>
+    </div>
+
+    <!-- Login Form Card -->
+    <div class="card" style="padding: 32px; border-radius: 12px; background: #ffffff; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);">
+        
+        <form method="post" action="{% url 'login' %}" style="display: flex; flex-direction: column; gap: 18px;">
+            {% csrf_token %}
+
+            <!-- Non-field / Authentication Errors -->
+            {% if form.non_field_errors %}
+                <div style="background: #ffe4e6; border-left: 4px solid #e11d48; color: #be123c; padding: 12px 14px; border-radius: 6px; font-size: 0.875rem;">
+                    {% for error in form.non_field_errors %}
+                        <p style="margin: 0;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Username Field -->
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label for="id_username" style="font-size: 0.875rem; font-weight: 600; color: #334155;">
+                    Username
+                </label>
+                <input type="text" name="username" id="id_username" required autofocus placeholder="Enter your username"
+                       style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; outline: none; box-sizing: border-box;">
+                {% if form.username.errors %}
+                    <span style="color: #e11d48; font-size: 0.8rem;">{{ form.username.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Password Field -->
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+                <label for="id_password" style="font-size: 0.875rem; font-weight: 600; color: #334155;">
+                    Password
+                </label>
+                <input type="password" name="password" id="id_password" required placeholder="••••••••"
+                       style="width: 100%; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.95rem; outline: none; box-sizing: border-box;">
+                {% if form.password.errors %}
+                    <span style="color: #e11d48; font-size: 0.8rem;">{{ form.password.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" 
+                    style="width: 100%; padding: 12px; background: #2563eb; color: #ffffff; border: none; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; margin-top: 8px;">
+                Sign In
+            </button>
+            
+        </form>
+
+        <!-- Signup Navigation Link -->
+        <div style="margin-top: 20px; text-align: center; font-size: 0.875rem; color: #64748b;">
+            Don't have an account? 
+            <a href="{% url 'signup' %}" style="color: #2563eb; text-decoration: none; font-weight: 600;">Sign up</a>
+        </div>
+        
+    </div>
+</div>
+
+<style>
+    /* Input field focus styles */
+    input[type="text"]:focus, input[type="password"]:focus {
+        border-color: #2563eb !important;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+    }
+</style>
+{% endblock %}

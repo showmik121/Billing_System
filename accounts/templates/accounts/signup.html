@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="max-width: 460px; margin: 40px auto;">
+    
+    <!-- Header Section -->
+    <div style="text-align: center; margin-bottom: 24px;">
+        <h2>Create an Account</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 6px;">
+            Fill in your details to get started.
+        </p>
+    </div>
+
+    <!-- Signup Form Card -->
+    <div class="card">
+        <form method="post" action="{% url 'signup' %}" style="display: flex; flex-direction: column; gap: 18px;">
+            {% csrf_token %}
+
+            <!-- Form Non-field Errors -->
+            {% if form.non_field_errors %}
+                <div style="background: #ffe4e6; border-left: 4px solid #e11d48; color: #be123c; padding: 12px 14px; border-radius: 8px; font-size: 0.875rem;">
+                    {% for error in form.non_field_errors %}
+                        <p style="margin: 0;">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Username Field -->
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">Username</label>
+                <input type="text" name="username" id="{{ form.username.id_for_label }}" value="{{ form.username.value|default:'' }}" required autofocus placeholder="Choose a username" class="form-control">
+                {% if form.username.errors %}
+                    <span class="error-text">{{ form.username.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Email Address Field -->
+            <div class="form-group">
+                <label for="{{ form.email.id_for_label }}">Email Address</label>
+                <input type="email" name="email" id="{{ form.email.id_for_label }}" value="{{ form.email.value|default:'' }}" required placeholder="name@example.com" class="form-control">
+                {% if form.email.errors %}
+                    <span class="error-text">{{ form.email.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+                <label for="{{ form.password1.id_for_label }}">Password</label>
+                <input type="password" name="password1" id="{{ form.password1.id_for_label }}" required placeholder="••••••••" class="form-control">
+                {% if form.password1.errors %}
+                    <span class="error-text">{{ form.password1.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div class="form-group">
+                <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+                <input type="password" name="password2" id="{{ form.password2.id_for_label }}" required placeholder="••••••••" class="form-control">
+                {% if form.password2.errors %}
+                    <span class="error-text">{{ form.password2.errors.0 }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+                Sign Up
+            </button>
+            
+        </form>
+
+        <!-- Back to Login Link -->
+        <div style="margin-top: 20px; text-align: center; font-size: 0.875rem; color: var(--text-muted);">
+            Already have an account? 
+            <a href="{% url 'login' %}" style="font-weight: 600;">Sign in</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -30,10 +30,6 @@ DTL
          3.directory 
 ------------------------
 refreash server-
-Stop-Process -Name python -Force
-netstat -ano | findstr :8000
-python manage.py runserver
-----------------------------
 .\run.bat
 -------------------
 model,mifration,field
@@ -41,3 +37,22 @@ python manage.py makemigrations
 python manage.py migrate
 -------------------------
 ORM
+-------------------------
+admin panel
+python manage.py createsuperuser
+-----------------------
+froms
+---------------------------
+validation
+--------------------------------
+user authantication- 
+python manage.py startapp accounts
+
+update setting->
+AUTH_USER_MODEL = 'accounts.CustomUser'
+
+than recreate migration folder and database
+
+update setting-
+LOGIN_REDIRECT_URL = 'home'  
+LOGOUT_REDIRECT_URL = 'home'
