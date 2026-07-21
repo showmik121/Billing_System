@@ -22,7 +22,9 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.HomePageView, name='root'),
     path('home/', views.HomePageView, name='home'),
-    path('invoices/', views.show_search, name='invoices'),
+    path('invoices/', views.show_invoices, name='invoices'),
     path('cust_name/', views.show_invoices, name='cust_name'),
+    path('invoices/create/', views.create_invoice, name='create_invoice'),
+    path('invoices/update/', views.update_invoice, name='update_invoice'),
     path('detail/', views.invoice_detail, name='detail'),
 ]

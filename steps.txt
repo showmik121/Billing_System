@@ -35,3 +35,9 @@ netstat -ano | findstr :8000
 python manage.py runserver
 ----------------------------
 .\run.bat
+-------------------
+model,mifration,field
+python manage.py makemigrations
+python manage.py migrate
+-------------------------
+ORM

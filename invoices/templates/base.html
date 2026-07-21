@@ -14,9 +14,9 @@
         <div class="nav-container">
             <a href="/home/" class="navbar-brand">Billing <span>System</span></a>
             <ul class="nav-links">
-                <li><a href="/home/">Home</a></li>
-                <li><a href="/cust_name/">Invoice</a></li>
-                <li><a href="/detail/">Customer</a></li>
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'invoices' %}">Invoice</a></li>
+                <li><a href="{% url 'detail' %}">Customer</a></li>
             </ul>
         </div>
     </nav>
