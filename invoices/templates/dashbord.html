@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Billing System{% endblock %}
+
+{% block content %}
+<!-- Welcome Banner -->
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <div>
+        <h1 style="font-size: 1.8rem;">Welcome back, {{ user.username }}! 👋</h1>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Here is what's happening with your invoices today.</p>
+    </div>
+    <a href="#" class="btn btn-primary">+ Create Invoice</a>
+</div>
+
+<!-- 1. Stats Grid Cards -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 30px;">
+    
+    <div class="card">
+        <span style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">TOTAL INVOICES</span>
+        <h2 style="font-size: 1.8rem; margin-top: 8px;">{{ metrics.total_invoices|default:0 }}</h2>
+    </div>
+
+    <div class="card">
+        <span style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">TOTAL REVENUE</span>
+        <h2 style="font-size: 1.8rem; margin-top: 8px; color: #0d9488;">${{ metrics.total_revenue|default:0|floatformat:2}}</h2>
+    </div>
+
+    <div class="card">
+        <span style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">PENDING AMOUNT</span>
+        <h2 style="font-size: 1.8rem; margin-top: 8px; color: #d97706;">${{ metrics.pending_amount|default:0|floatformat:2 }}</h2>
+    </div>
+
+    <div class="card">
+        <span style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600;">OVERDUE INVOICES</span>
+        <h2 style="font-size: 1.8rem; margin-top: 8px; color: #e11d48;">{{ metrics.overdue_count|default:0 }}</h2>
+    </div>
+
+</div>
+
+<!-- 2. Recent Invoices Table -->
+<div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+        <h3>Recent Invoices</h3>
+        <a href="{% url 'detail' %}" style="font-size: 0.9rem; font-weight: 600;">View All →</a>
+    </div>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Invoice #</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for invoice in recent_invoices %}
+            <tr>
+                <td><strong>#{{ invoice.invoice_number }}</strong></td>
+                <td>{{ invoice.customer_name }}</td>
+                <td>${{ invoice.amount }}</td>
+                <td>
+                    {% if invoice.is_paid %}
+                        <span class="badge badge-paid">Paid</span>
+                    {% else %}
+                        <span class="badge badge-pending">Pending</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'invoice_pdf' invoice.invoice_number %}" target="_blank" style="font-size: 0.85rem; font-weight: 600;">
+                        📥 PDF
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align: center; color: var(--text-muted);">No invoices created yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

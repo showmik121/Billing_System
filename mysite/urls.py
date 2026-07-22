@@ -26,10 +26,12 @@ urlpatterns = [
     path('home/', views.HomePageView, name='home'),
     path('invoices/', views.show_invoices, name='invoices'),
     path('cust_name/', views.show_invoices, name='cust_name'),
+    path('invoices/<str:invoice_number>/pdf/', views.generate_invoice_pdf, name='invoice_pdf'),
     path('create/', views.create_invoice_with_form, name='create_invoice'),
     path('invoices/update/', views.update_invoice, name='update_invoice'),
     path('detail/', views.invoice_detail, name='detail'),
     path('login/', auth_views.LoginView.as_view(template_name='accounts/login.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(), name='logout'),
     path('signup/', accounts_views.singup_view, name='signup'),
+    path('dashboard/', views.dashboard_view, name='dashboard'),
 ]

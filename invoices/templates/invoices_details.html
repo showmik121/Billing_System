@@ -14,14 +14,13 @@
             </button>
         </form>
 
-        <!-- Quick Action Buttons -->
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-            <a href="{% url 'create_invoice' %}" 
-               style="padding: 9px 16px; background: #16a34a; color: white; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 500;">
-               + Create Invoice
-            </a>
-    
-        </div>
+          <!-- Quick Action Buttons -->
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="{% url 'create_invoice' %}" 
+                    style="padding: 9px 16px; background: #16a34a; color: white; border-radius: 6px; text-decoration: none; font-size: 0.9rem; font-weight: 500;">
+                    + Create Invoice
+                </a>
+          </div>
     </div>
 </div>
 
@@ -36,12 +35,13 @@
 
     <table class="data-table" style="width: 100%; border-collapse: collapse;">
         <thead>
-            <tr style="text-align: left; border-bottom: 2px solid #f1f5f9; color: #64748b; font-size: 0.85rem; text-transform: uppercase;">
+                <tr style="text-align: left; border-bottom: 2px solid #f1f5f9; color: #64748b; font-size: 0.85rem; text-transform: uppercase;">
                 <th style="padding: 12px 10px;">Invoice No.</th>
                 <th style="padding: 12px 10px;">Customer Name</th>
                 <th style="padding: 12px 10px;">Amount</th>
                 <th style="padding: 12px 10px;">Type</th>
                 <th style="padding: 12px 10px;">Status</th>
+                <th style="padding: 12px 10px;">Actions</th>
             </tr>
         </thead>
         <tbody>
@@ -66,10 +66,13 @@
                             <span class="badge badge-pending" style="font-size: 0.8rem; background: #ffe4e6; color: #e11d48;">Unpaid</span>
                         {% endif %}
                     </td>
+                    <td style="padding: 12px 10px;">
+                        <a href="{% url 'invoice_pdf' invoice.invoice_number %}" target="_blank" style="text-decoration: none; color: #2563eb; font-weight: 600;">📄 View PDF</a>
+                    </td>
                 </tr>
             {% empty %}
                 <tr>
-                    <td colspan="5" style="text-align: center; color: var(--text-muted); padding: 32px;">
+                    <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 32px;">
                         No invoices found.
                     </td>
                 </tr>
@@ -97,6 +100,9 @@
                 </div>
                 <p style="margin: 0 0 6px 0; font-size: 0.9rem; color: #334155;"><strong>Customer:</strong> {{ invoice.customer_name }}</p>
                 <p style="margin: 0; font-size: 0.95rem; font-weight: 600; color: #0f172a;"><strong>Amount:</strong> ${{ invoice.amount }}</p>
+                <p style="margin: 8px 0 0 0;">
+                    <a href="{% url 'invoice_pdf' invoice.invoice_number %}" target="_blank" style="padding:6px 10px; background:#2563eb; color:#fff; border-radius:6px; text-decoration:none; font-size:0.85rem;">📄 PDF</a>
+                </p>
             </div>
         {% endfor %}
     </div>

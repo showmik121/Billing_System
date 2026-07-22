@@ -56,3 +56,10 @@ than recreate migration folder and database
 update setting-
 LOGIN_REDIRECT_URL = 'home'  
 LOGOUT_REDIRECT_URL = 'home'
+-------------------------------
+python manage.py makemigrations
+python manage.py migrate
+python manage.py createsuperuser
+---------------------------------
+add pdf generation
+pip install weasyprint

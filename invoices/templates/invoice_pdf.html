@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Helvetica', sans-serif; padding: 20px; color: #1e293b; }
+        .header { display: flex; justify-content: space-between; border-bottom: 2px solid #e2e8f0; padding-bottom: 20px; }
+        .table { width: 100%; border-collapse: collapse; margin-top: 30px; }
+        .table th, .table td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
+        .total { text-align: right; margin-top: 20px; font-weight: bold; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>INVOICE #{{ invoice.invoice_number }}</h2>
+        <p>Date: {{ invoice.date_created|date:"M d, Y" }}</p>
+    </div>
+    <p><strong>Customer:</strong> {{ invoice.customer_name }}</p>
+
+    <div class="total">Total Due: ${{ invoice.amount }}</div>
+</body>
+</html>
